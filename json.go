@@ -28,6 +28,8 @@ import (
 // 	return nil
 // }
 
+// WriteJSON writes a JSON response to the http.ResponseWriter.
+// It returns an error if the payload cannot be encoded to JSON.
 func WriteJSON(w http.ResponseWriter, status int, payload any, headers http.Header) error {
 	maps.Copy(w.Header(), headers)
 
@@ -43,6 +45,7 @@ func WriteJSON(w http.ResponseWriter, status int, payload any, headers http.Head
 	return nil
 }
 
+// ReadJSON reads and decodes a JSON request body into the provided destination struct.
 func ReadJSON(r *http.Request, dest any) error {
 	if r.Header.Get("Content-Type") != "application/json" {
 		return errors.New("invalid Content-Type; Expected application/json")
