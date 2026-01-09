@@ -1,3 +1,3 @@
-module github.com/primekobie/easyhttp
+module github.com/primekobie/shelf
 
 go 1.25.5
