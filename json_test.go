@@ -212,10 +212,10 @@ func TestReadJSON_Panic(t *testing.T) {
 
 	req := httptest.NewRequest("POST", "/", bytes.NewBufferString(`{"name":"John"}`))
 	req.Header.Set("Content-Type", "application/json")
-	
+
 	var dest struct {
 		Name string `json:"name"`
 	}
-	
+
 	_ = ReadJSON(req, dest)
 }
